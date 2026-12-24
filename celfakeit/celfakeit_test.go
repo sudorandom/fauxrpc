@@ -178,6 +178,7 @@ func TestFakeit(t *testing.T) {
 		{name: "fake_ach_account", cel: `fake_ach_account()`},
 		{name: "fake_bitcoin_address", cel: `fake_bitcoin_address()`},
 		{name: "fake_bitcoin_private_key", cel: `fake_bitcoin_private_key()`},
+		{name: "fake_nano_address", cel: `fake_nano_address()`},
 		{name: "fake_cusip", cel: `fake_cusip()`},
 		{name: "fake_isin", cel: `fake_isin()`},
 		{name: "fake_bs", cel: `fake_bs()`},
@@ -282,4 +283,16 @@ func TestFakeit(t *testing.T) {
 			}
 		})
 	}
+}
+
+func TestFakeNanoAddressShape(t *testing.T) {
+	env, err := cel.NewEnv(celfakeit.Configure())
+	require.NoError(t, err)
+	ast, issues := env.Compile(`fake_nano_address()`)
+	require.NoError(t, issues.Err())
+	program, err := env.Program(ast)
+	require.NoError(t, err)
+	out, _, err := program.Eval(map[string]any{})
+	require.NoError(t, err)
+	assert.Regexp(t, `^nano_[13][13456789abcdefghijkmnopqrstuwxyz]{59}$`, out.Value())
 }

@@ -19,7 +19,7 @@ require (
 	github.com/MadAppGang/httplog v1.3.0
 	github.com/a-h/templ v0.3.1020
 	github.com/alecthomas/kong v1.16.0
-	github.com/brianvoe/gofakeit/v7 v7.15.0
+	github.com/brianvoe/gofakeit/v7 v7.20.1
 	github.com/bufbuild/protocompile v0.14.1
 	github.com/getkin/kin-openapi v0.149.0
 	github.com/go-chi/chi/v5 v5.5.0

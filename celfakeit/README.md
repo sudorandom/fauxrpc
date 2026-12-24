@@ -197,6 +197,7 @@ fmt.Println(out)
 - `fake_ach_account`
 - `fake_bitcoin_address`
 - `fake_bitcoin_private_key`
+- `fake_nano_address`
 - `fake_cusip`
 - `fake_isin`
 - `fake_bs`
