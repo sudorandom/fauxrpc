@@ -1,7 +1,7 @@
 [tools]
-go = "1.26.4"
+go = "1.27.5"
 buf = "latest"
 just = "1.42.4"
-"go:github.com/a-h/templ/cmd/templ" = "v0.3.937"
-golangci-lint = "v2.13.0"
+"go:github.com/a-h/templ/cmd/templ" = "v0.3.1118"
+golangci-lint = "v2.16.0"
 goreleaser = "latest"
